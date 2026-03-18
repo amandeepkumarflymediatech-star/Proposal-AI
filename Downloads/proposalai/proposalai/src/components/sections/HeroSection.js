@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 const TYPED_WORDS = ["Win", "Impress", "Convert", "Deliver", "Scale"];
 
@@ -29,9 +30,13 @@ export default function HeroSection() {
 
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden bg-white pt-16">
-      {/* Background grid */}
+
+      {/* ── Background grid ─────────────────────────────── */}
       <div className="absolute inset-0 pointer-events-none">
-        <svg className="absolute inset-0 w-full h-full opacity-[0.04]" xmlns="http://www.w3.org/2000/svg">
+        <svg
+          className="absolute inset-0 w-full h-full opacity-[0.04]"
+          xmlns="http://www.w3.org/2000/svg"
+        >
           <defs>
             <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
               <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#0096C7" strokeWidth="1" />
@@ -39,6 +44,7 @@ export default function HeroSection() {
           </defs>
           <rect width="100%" height="100%" fill="url(#grid)" />
         </svg>
+
         {/* Decorative nodes */}
         {[[10, 20], [85, 15], [5, 70], [90, 75], [50, 90], [30, 45]].map(([x, y], i) => (
           <div
@@ -47,6 +53,7 @@ export default function HeroSection() {
             style={{ left: `${x}%`, top: `${y}%` }}
           />
         ))}
+
         {/* Connecting lines */}
         <svg className="absolute inset-0 w-full h-full opacity-[0.07]">
           <line x1="10%" y1="20%" x2="50%" y2="90%" stroke="#00B4D8" strokeWidth="1" />
@@ -57,26 +64,45 @@ export default function HeroSection() {
         </svg>
       </div>
 
-      {/* Floating 3D shapes */}
-      <div className="absolute left-[5%] top-[25%] w-40 h-40 animate-[float_6s_ease-in-out_infinite]" style={{ animation: "float 6s ease-in-out infinite" }}>
-        <div className="w-full h-full rounded-full bg-gradient-to-br from-violet-500 via-pink-500 to-purple-600 opacity-80 blur-sm" style={{ borderRadius: "40% 60% 70% 30% / 40% 50% 60% 50%" }} />
-      </div>
-      <div className="absolute right-[8%] top-[20%] w-52 h-52" style={{ animation: "float 8s ease-in-out infinite reverse" }}>
-        <div className="w-full h-full bg-gradient-to-br from-cyan-400 via-blue-500 to-teal-400 opacity-90" style={{ borderRadius: "60% 40% 30% 70% / 60% 30% 70% 40%", animation: "morph 8s ease-in-out infinite" }} />
+      {/* ── Left hero image ──────────────────────────────── */}
+      <div
+        className="absolute left-[2%] top-1/2 -translate-y-1/2 w-52 h-52 md:w-64 md:h-64 lg:w-72 lg:h-72 select-none pointer-events-none"
+        style={{ animation: "heroFloat 6s ease-in-out infinite" }}
+      >
+        <Image
+          src="/hero-left-image.png"
+          alt=""
+          fill
+          className="object-contain drop-shadow-2xl"
+          priority
+        />
       </div>
 
+      {/* ── Right hero image ─────────────────────────────── */}
+      <div
+        className="absolute right-[2%] top-1/2 -translate-y-1/2 w-56 h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 select-none pointer-events-none"
+        style={{ animation: "heroFloat 8s ease-in-out infinite reverse" }}
+      >
+        <Image
+          src="/hero-right-image.png"
+          alt=""
+          fill
+          className="object-contain drop-shadow-2xl"
+          priority
+        />
+      </div>
+
+      {/* ── Float keyframes ──────────────────────────────── */}
       <style jsx>{`
-        @keyframes float {
-          0%, 100% { transform: translateY(0px) rotate(0deg); }
-          50% { transform: translateY(-20px) rotate(5deg); }
-        }
-        @keyframes morph {
-          0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
-          50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+        @keyframes heroFloat {
+          0%, 100% { transform: translateY(-50%) translateY(0px)  rotate(0deg); }
+          50%       { transform: translateY(-50%) translateY(-18px) rotate(4deg); }
         }
       `}</style>
 
+      {/* ── Centre content ───────────────────────────────── */}
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+
         {/* Badge */}
         <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 text-primary text-sm font-medium px-4 py-2 rounded-full mb-8 animate-fade-in">
           <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
@@ -94,14 +120,24 @@ export default function HeroSection() {
           </span>
         </h1>
 
-        {/* Subtext */}
-        <p className="text-lg md:text-xl text-gray-500 max-w-2xl mx-auto mb-10 animate-fade-up" style={{ animationDelay: "0.2s" }}>
-          Transform how your team creates, manages, and wins proposals. ProposalAI combines human expertise with intelligent automation to deliver results faster.
+        {/* Sub-text */}
+        <p
+          className="text-lg md:text-xl text-gray-500 max-w-2xl mx-auto mb-10 animate-fade-up"
+          style={{ animationDelay: "0.2s" }}
+        >
+          Transform how your team creates, manages, and wins proposals. ProposalAI
+          combines human expertise with intelligent automation to deliver results faster.
         </p>
 
         {/* CTAs */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up" style={{ animationDelay: "0.3s" }}>
-          <Link href="/contact" className="btn-primary text-base px-8 py-4 shadow-lg shadow-primary/25">
+        <div
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up"
+          style={{ animationDelay: "0.3s" }}
+        >
+          <Link
+            href="/contact"
+            className="btn-primary text-base px-8 py-4 shadow-lg shadow-primary/25"
+          >
             Book a Demo
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -116,7 +152,10 @@ export default function HeroSection() {
         </div>
 
         {/* Trust bar */}
-        <div className="mt-16 flex items-center justify-center gap-8 animate-fade-up" style={{ animationDelay: "0.5s" }}>
+        <div
+          className="mt-16 flex items-center justify-center gap-8 animate-fade-up"
+          style={{ animationDelay: "0.5s" }}
+        >
           {["SOC 2 Compliant", "GDPR Ready", "Enterprise Grade"].map((badge) => (
             <div key={badge} className="flex items-center gap-2 text-sm text-gray-400">
               <svg className="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
